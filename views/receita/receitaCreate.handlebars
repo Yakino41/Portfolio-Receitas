@@ -1,0 +1,20 @@
+<form action="/receitaCreate" method="post">
+    Nome: <input type="text" name="nome">
+    <br><br>
+
+    Ingredientes: <input type="text" name="ingredientes">
+    <br><br>
+
+    Preparo: <input type="text" name="preparo">
+    <br><br>
+
+    Categoria:
+    <select name="categoriaid">
+        {{#each categorias}}
+            <option value="{{id}}">{{nome}}</option>
+        {{/each}}
+    </select>
+
+    <br><br>
+    <input type="submit" value="Cadastrar">
+</form>

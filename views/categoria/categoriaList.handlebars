@@ -1,0 +1,16 @@
+<table border="1px">
+    <tr>
+        <td> ID</td>
+        <td> Nome </td>
+        <td> Editar </td>
+        <td> Deletar </td>
+    </tr>
+    {{#each categoria }}
+    <tr>
+        <td>{{ id }} </td>
+        <td>{{ nome }} </td>
+        <td><a href="categoriaUpdate/{{ id }}">Editar </a></td>
+        <td><a href="categoriaDelete/{{ id }}">Deletar </a></td>
+    </tr>
+    {{/each }}
+</table>
