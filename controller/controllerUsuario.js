@@ -3,7 +3,6 @@ const db = require('../config/db_sequelize');
 const path = require('path');
 
 module.exports = {
-
     async getLogout(req, res) {
         req.session.destroy();
         res.redirect('/');
@@ -32,7 +31,6 @@ module.exports = {
             });
         });
     },
-
 
     async getLogin(req, res) {
         res.render('usuarioLogin', { layout: 'noMenu.handlebars' });

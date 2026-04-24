@@ -4,9 +4,11 @@ const express = require('express');
 const routes = require('./routers/route');
 const handlebars = require('express-handlebars');
 const session = require('express-session');
-const cookieParser = require('cookie-parser');
+const middlewares = require('./middlewares/middlewares');
+var cookieParser = require('cookie-parser');
 
 const app = express();
+
 //Teste de commit
 // sessão
 app.use(session({
@@ -24,7 +26,9 @@ app.set('view engine', 'handlebars');
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.use(middlewares.logRegister, middlewares.sessionControl)
 app.use(routes);
+
 
 app.use(
     express.urlencoded({

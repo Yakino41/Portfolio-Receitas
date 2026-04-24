@@ -6,9 +6,12 @@ const controllerCategoria = require('../controller/controllerCategoria');
 const controllerReceita = require('../controller/controllerReceita');
 const route = express.Router();
 
-/*db. sequelize . sync ({ force: true }) . then (() => {
-console .log ('{ force: true }');
-}) ;*/
+/*db.sequelize.sync({ force: true }).then(() => {
+    console.log('{force:true}');
+});
+*/
+
+//db.Usuario.create({ login: 'admin', senha: '1234', tipo: 1 });
 
 module.exports = route;
 

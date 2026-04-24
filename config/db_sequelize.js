@@ -1,5 +1,5 @@
 const Sequelize = require('sequelize');
-const sequelize = new Sequelize('web2_db', 'postgres', '1234', {
+const sequelize = new Sequelize('postgres', 'postgres', 'utfpr', {
     host: 'localhost',
     dialect: 'postgres'
 });
