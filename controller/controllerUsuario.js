@@ -7,29 +7,40 @@ module.exports = {
         req.session.destroy();
         res.redirect('/');
     },
+
     async postLogin(req, res) {
-        db.Usuario.findAll({
-            where: {
-                login: req.body.login,
-                senha: req.body.senha
-            }
-        }).then(usuarios => {
-            if (usuarios.length > 0) {
-                req.session.login = req.body.login;
-                res.render('home');
-            } else {
-                res.render('usuarioLogin', {
-                    layout: 'noMenu.handlebars',
-                    erro: 'Login ou senha inválidos'
-                });
-            }
-        }).catch((err) => {
-            console.log(err);
-            res.render('usuarioLogin', {
-                layout: 'noMenu.handlebars',
-                erro: 'Erro ao fazer login'
+        try {
+            const { login, senha } = req.body;
+
+            const usuarios = await db.Usuario.findAll({
+                where: {
+                    login: login,
+                    senha: senha
+                }
             });
-        });
+            if (usuarios.length > 0) {
+                const user = { login };
+
+                // Optional cookie
+                 res.cookie("userData", user, {
+                     maxAge: 30 * 60 * 1000,
+                     httpOnly: true
+                 });
+
+                req.session.login = login;
+                res.locals.login = login;
+                if (usuarios[0].dataValues.tipo == 2) {
+                    req.session.tipo = usuarios[0].dataValues.tipo;
+                    res.locals.admin = true;
+                }
+                return res.render('home');
+            } else {
+                return res.redirect('/');
+            }
+        } catch (err) {
+            console.error(err);
+            return res.status(500).send("Erro no servidor");
+        }
     },
 
     async getLogin(req, res) {

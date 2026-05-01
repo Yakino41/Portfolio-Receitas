@@ -8,8 +8,8 @@ const middlewares = require('./middlewares/middlewares');
 var cookieParser = require('cookie-parser');
 
 const app = express();
-
-//Teste de commit
+const path = require('path');
+app.use(express.static(path.join(__dirname, 'public')));
 // sessão
 app.use(session({
     secret: 'textosecreto',

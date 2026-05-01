@@ -4,10 +4,15 @@ module.exports = {
         next();
     },
     sessionControl(req, res, next) {
-        if (req.session.login != undefined) next();
+        if (req.session.login != undefined) {
+            res.locals.login = req.session.login;
+            if (req.session.tipo == 2) {
+                res.locals.admin = true
+            }
+            next();
+        }
         else if ((req.url == '/') && (req.method == 'GET')) next();
         else if ((req.url == '/login') && (req.method == 'POST')) next();
-        else if ((req.url).split('/')[1] == 'recuperarSenha') next();
         else res.redirect('/');
     }
 };

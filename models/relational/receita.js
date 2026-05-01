@@ -18,6 +18,10 @@ module.exports = (sequelize, DataTypes) => {
             type: DataTypes.STRING,
             allowNull: false
         },
+        imagem: {
+            type: DataTypes.STRING,
+            allowNull: false
+        },
         categoriaid: {
             type: DataTypes.INTEGER,
             allowNull: false
