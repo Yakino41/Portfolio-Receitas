@@ -1,6 +1,25 @@
-<form action="/categoriaUpdate" method="post">
-    <input type="hidden" name="id" value={{ categoria.id }}>
-    Nome: <input type="text" name="nome" value="{{ categoria.nome }}">
-    <br> <br>
-    <input type="submit" value="Editar">
-</form>
+<div class="container mt-4" style="max-width: 500px;">
+  <h3>Editar Categoria</h3>
+
+  <form action="/categoriaUpdate" method="post">
+    
+    <input type="hidden" name="id" value="{{categoria.id}}">
+
+    <div class="form-group">
+      <label>Nome</label>
+      <input 
+        type="text" 
+        name="nome" 
+        class="form-control" 
+        value="{{categoria.nome}}" 
+        placeholder="Digite o nome da categoria"
+        required
+      >
+    </div>
+
+    <button type="submit" class="btn btn-warning btn-block">
+      Atualizar
+    </button>
+
+  </form>
+</div>

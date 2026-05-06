@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Relatório de Habilidades</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Relatório de Habilidades Culinárias</h2>
+    <div>
+      <a href="/portfolio" class="btn btn-outline-primary btn-sm mr-2">Ver Portfólio</a>
+      {{#unless logado}}
+      <a href="/login" class="btn btn-outline-secondary btn-sm">Login</a>
+      {{else}}
+      <a href="/home" class="btn btn-outline-success btn-sm">Voltar ao Sistema</a>
+      {{/unless}}
+    </div>
+  </div>
+
+  <p>Total de alunos cadastrados: <strong>{{totalAlunos}}</strong></p>
+
+  <table class="table table-bordered">
+    <thead class="thead-light">
+      <tr>
+        <th>Habilidade</th>
+        <th>Alunos que dominam</th>
+        <th>Proporção</th>
+        <th>Barra</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each dados}}
+      <tr>
+        <td>{{this.nome}}</td>
+        <td>{{this.qtd}}</td>
+        <td>{{this.proporcao}}%</td>
+        <td>
+          <div class="progress">
+            <div class="progress-bar" role="progressbar" style="width: {{this.proporcao}}%">
+              {{this.proporcao}}%
+            </div>
+          </div>
+        </td>
+      </tr>
+      {{else}}
+      <tr><td colspan="4" class="text-muted">Nenhuma habilidade cadastrada.</td></tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+</body>
+</html>

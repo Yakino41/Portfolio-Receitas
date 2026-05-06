@@ -1,19 +1,22 @@
-<table border="1px">
-  <tr>
-    <td>Login</td>
-    <td>Senha</td>
-    <td>Tipo</td>
-    <td>Editar</td>
-    <td>Deletar</td>
-  </tr>
+<h3>Lista de Alunos</h3>
+<a href="/usuarioCreate" class="btn btn-success mb-3">Novo Aluno</a>
 
-  {{#each usuarios}}
-  <tr>
-    <td>{{login}}</td>
-    <td>{{senha}}</td>
-    <td>{{tipo}}</td>
-    <td><a href="/usuarioUpdate/{{id}}">Editar</a></td>
-    <td><a href="/usuarioDelete/{{id}}">Deletar</a></td>
-  </tr>
-  {{/each}}
+<table class="table table-bordered">
+  <thead>
+    <tr><th>Nome</th><th>Login</th><th>Tipo</th><th>Ações</th></tr>
+  </thead>
+  <tbody>
+    {{#each usuarios}}
+    <tr>
+      <td>{{nome}}</td>
+      <td>{{login}}</td>
+      <td>{{#if (eq tipo 2)}}Administrador{{else}}Aluno{{/if}}</td>
+      <td>
+        <a href="/usuarioUpdate/{{id}}" class="btn btn-sm btn-warning">Editar</a>
+        <a href="/usuarioDelete/{{id}}" class="btn btn-sm btn-danger"
+           onclick="return confirm('Excluir?')">Excluir</a>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
 </table>

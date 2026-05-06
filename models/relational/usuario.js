@@ -1,5 +1,9 @@
 module.exports = (sequelize, DataTypes) => {
     return sequelize.define('usuarios', {
+        nome: {
+            type: DataTypes.STRING,
+            allowNull: false
+        },
         login: {
             type: DataTypes.STRING,
             allowNull: false
@@ -15,6 +19,6 @@ module.exports = (sequelize, DataTypes) => {
         }
     }, {
         tableName: 'usuarios',
-        timestamps: false
+        timestamps: true
     });
 };

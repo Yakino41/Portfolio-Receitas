@@ -1,0 +1,17 @@
+<h3>Habilidades Cadastradas</h3>
+<a href="/habilidadeCreate" class="btn btn-success mb-3">Nova Habilidade</a>
+<table class="table table-bordered">
+  <thead><tr><th>Nome</th><th>Ações</th></tr></thead>
+  <tbody>
+    {{#each habilidades}}
+    <tr>
+      <td>{{nome}}</td>
+      <td>
+        <a href="/habilidadeUpdate/{{id}}" class="btn btn-sm btn-warning">Editar</a>
+        <a href="/habilidadeDelete/{{id}}" class="btn btn-sm btn-danger"
+           onclick="return confirm('Excluir?')">Excluir</a>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>

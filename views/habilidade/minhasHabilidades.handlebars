@@ -1,0 +1,47 @@
+<h3>Minhas Habilidades Culinárias</h3>
+
+<h5>Habilidades Atuais</h5>
+{{#if habilidades.length}}
+<table class="table table-bordered">
+  <thead><tr><th>Habilidade</th><th>Nível (0-10)</th><th>Ações</th></tr></thead>
+  <tbody>
+    {{#each habilidades}}
+    <tr>
+      <td>{{nome}}</td>
+      <td>
+        <form action="/atualizarNivel" method="post" class="form-inline">
+          <input type="hidden" name="habilidadeId" value="{{id}}">
+          <input type="number" name="nivel" class="form-control form-control-sm mr-2"
+                 min="0" max="10" value="{{nivel}}" style="width:70px">
+          <button type="submit" class="btn btn-sm btn-primary">Atualizar</button>
+        </form>
+      </td>
+      <td>
+        <a href="/removerHabilidade/{{id}}" class="btn btn-sm btn-danger"
+           onclick="return confirm('Remover?')">Remover</a>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+{{else}}
+<p>Nenhuma habilidade cadastrada ainda.</p>
+{{/if}}
+
+<hr>
+<h5>Adicionar Habilidade</h5>
+{{#if disponiveis.length}}
+<form action="/adicionarHabilidade" method="post" class="form-inline">
+  <select name="habilidadeId" class="form-control mr-2">
+    {{#each disponiveis}}
+    <option value="{{id}}">{{nome}}</option>
+    {{/each}}
+  </select>
+  <label class="mr-2">Nível:</label>
+  <input type="number" name="nivel" class="form-control mr-2"
+         min="0" max="10" value="5" style="width:70px">
+  <button type="submit" class="btn btn-success">Adicionar</button>
+</form>
+{{else}}
+<p>Você já possui todas as habilidades disponíveis.</p>
+{{/if}}

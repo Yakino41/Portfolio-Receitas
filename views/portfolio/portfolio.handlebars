@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfólio de Receitas</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Portfólio de Receitas</h2>
+    <div>
+      <a href="/relatorio" class="btn btn-outline-info btn-sm mr-2">Ver Relatório de Habilidades</a>
+      {{#unless logado}}
+      <a href="/login" class="btn btn-outline-secondary btn-sm">Login</a>
+      {{else}}
+      <a href="/home" class="btn btn-outline-success btn-sm">Voltar ao Sistema</a>
+      {{/unless}}
+    </div>
+  </div>
+
+  <!-- filtro por categoria -->
+  <div class="mb-4">
+    <a href="/portfolio" class="btn btn-sm {{#unless categoriaFiltro}}btn-secondary{{else}}btn-outline-secondary{{/unless}} mr-1">
+      Todas
+    </a>
+    {{#each categorias}}
+    <a href="/portfolio/categoria/{{this.id}}"
+       class="btn btn-sm btn-outline-primary mr-1 mb-1">
+      {{this.nome}}
+    </a>
+    {{/each}}
+  </div>
+
+  {{#if categoriaFiltro}}
+  <p>Filtrando por categoria: <strong>{{categoriaFiltro}}</strong></p>
+  {{/if}}
+
+  <div class="row">
+    {{#each receitas}}
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{this.nome}}</h5>
+          <p class="card-text">{{this.descricao}}</p>
+          <p class="card-text">
+            <small class="text-muted">
+              <strong>Categorias:</strong>
+              {{#each this.categorias}}{{this.nome}}{{#unless @last}}, {{/unless}}{{/each}}
+            </small>
+          </p>
+          <p class="card-text">
+            <small class="text-muted">
+              <strong>Alunos:</strong>
+              {{#each this.alunos}}{{this.nome}}{{#unless @last}}, {{/unless}}{{/each}}
+            </small>
+          </p>
+          {{#if this.linkExterno}}
+          <a href="{{this.linkExterno}}" target="_blank" class="btn btn-sm btn-primary">Ver Receita</a>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+    {{else}}
+    <div class="col">
+      <p class="text-muted">Nenhuma receita encontrada.</p>
+    </div>
+    {{/each}}
+  </div>
+
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+</body>
+</html>

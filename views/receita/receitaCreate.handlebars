@@ -1,33 +1,49 @@
-<form action="/receitaCreate" method="post" enctype="multipart/form-data">
+<h3>Cadastrar Receita</h3>
+<form action="/receitaCreate" method="post">
 
     <div class="form-group">
-        <label for="inputNome">Nome</label>
-        <input type="text" class="form-control" id="inputNome" name="nome">
+        <label>Nome</label>
+        <input type="text" class="form-control" name="nome" required>
     </div>
 
     <div class="form-group">
-        <label for="inputIngredientes">Ingredientes</label>
-        <input type="text" class="form-control" id="inputIngredientes" name="ingredientes">
+        <label>Descrição</label>
+        <input type="text" class="form-control" name="descricao" required>
     </div>
 
     <div class="form-group">
-        <label for="inputPreparo">Preparo</label>
-        <input type="text" class="form-control" id="inputPreparo" name="preparo">
+        <label>Link Externo</label>
+        <input type="text" class="form-control" name="linkExterno" placeholder="https://...">
     </div>
 
     <div class="form-group">
-        <label for="inputImagem">Imagem</label>
-        <input type="file" class="form-control" id="inputImagem" name="imagem">
+        <label><b>Categorias</b> (pode selecionar mais de uma)</label><br>
+        {{#if categorias.length}}
+            {{#each categorias}}
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="categorias" value="{{this.id}}">
+                <label class="form-check-label">{{this.nome}}</label>
+            </div>
+            {{/each}}
+        {{else}}
+            <p class="text-muted">Nenhuma categoria cadastrada.</p>
+        {{/if}}
     </div>
 
-    Categoria:
-    <select name="categoriaId">
-        {{#each categorias}}
-        <option value="{{id}}">{{nome}}</option>
-        {{/each}}
-    </select>
-
-    <br><br>
+    <div class="form-group">
+        <label><b>Alunos Responsáveis</b></label><br>
+        {{#if alunos.length}}
+            {{#each alunos}}
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="alunos" value="{{this.id}}">
+                <label class="form-check-label">{{this.nome}} ({{this.login}})</label>
+            </div>
+            {{/each}}
+        {{else}}
+            <p class="text-muted">Nenhum aluno cadastrado.</p>
+        {{/if}}
+    </div>
 
     <button type="submit" class="btn btn-primary">Cadastrar</button>
+    <a href="/receitaList" class="btn btn-secondary">Cancelar</a>
 </form>

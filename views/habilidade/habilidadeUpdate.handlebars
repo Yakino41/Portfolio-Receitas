@@ -1,0 +1,10 @@
+<h3>Editar Habilidade</h3>
+<form action="/habilidadeUpdate" method="post">
+  <input type="hidden" name="id" value="{{habilidade.id}}">
+  <div class="form-group">
+    <label>Nome</label>
+    <input type="text" class="form-control" name="nome" value="{{habilidade.nome}}" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Salvar</button>
+  <a href="/habilidadeList" class="btn btn-secondary">Cancelar</a>
+</form>

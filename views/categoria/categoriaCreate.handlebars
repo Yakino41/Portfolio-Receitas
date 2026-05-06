@@ -1,24 +1,9 @@
-<table class="table">
-    <thead>
-        <tr>
-            <th scope="col"> Nome </th>
-            {{# if admin }}
-            <th scope="col"> Editar </th>
-            <th scope="col"> Deletar </th>
-            {{ /if }}
-        </tr>
-    </thead>
-    <tbody>
-        {{#each categorias }}
-        <tr>
-            <th scope="row"> {{ nome }} </th>
-            {{#if admin }}
-            <td> <a href="categoriaUpdate/{{ id }}"> Editar </a>
-            </td>
-            <td> <a href="categoriaDelete/{{ id }}"> Deletar </a>
-            </td>
-            {{ /if }}
-        </tr>
-        {{ /each }}
-    </tbody>
-</table>
+<h3>Cadastrar Categoria</h3>
+<form action="/categoriaCreate" method="post">
+    <div class="form-group">
+        <label>Nome</label>
+        <input type="text" class="form-control" name="nome" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Cadastrar</button>
+    <a href="/categoriaList" class="btn btn-secondary">Cancelar</a>
+</form>

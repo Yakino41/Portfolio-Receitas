@@ -1,16 +1,23 @@
-<table border="1px">
-    <tr>
-        <td> ID</td>
-        <td> Nome </td>
-        <td> Editar </td>
-        <td> Deletar </td>
-    </tr>
-    {{#each categoria }}
-    <tr>
-        <td>{{ id }} </td>
-        <td>{{ nome }} </td>
-        <td><a href="categoriaUpdate/{{ id }}">Editar </a></td>
-        <td><a href="categoriaDelete/{{ id }}">Deletar </a></td>
-    </tr>
-    {{/each }}
+<h3>Categorias Cadastradas</h3>
+<a href="/categoriaCreate" class="btn btn-success mb-3">Nova Categoria</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Editar</th>
+            <th>Deletar</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each categoria}}
+        <tr>
+            <td>{{nome}}</td>
+            <td><a href="/categoriaUpdate/{{id}}" class="btn btn-sm btn-warning">Editar</a></td>
+            <td><a href="/categoriaDelete/{{id}}" class="btn btn-sm btn-danger" onclick="return confirm('Excluir?')">Deletar</a></td>
+        </tr>
+        {{else}}
+        <tr><td colspan="3">Nenhuma categoria cadastrada.</td></tr>
+        {{/each}}
+    </tbody>
 </table>

@@ -1,1 +1,47 @@
-<body></body>
+<h3>Portfólio de Receitas</h3>
+
+<div class="mb-3">
+  <a href="/portfolio" class="btn btn-outline-secondary btn-sm">Todas</a>
+  {{#each categorias}}
+  <a href="/portfolio/categoria/{{id}}" class="btn btn-outline-primary btn-sm">{{nome}}</a>
+  {{/each}}
+</div>
+
+{{#if categoriaFiltro}}
+<p>Filtrando por: <strong>{{categoriaFiltro}}</strong></p>
+{{/if}}
+
+<div class="row">
+  {{#each receitas}}
+  <div class="col-md-4 mb-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">{{nome}}</h5>
+        <p class="card-text">{{descricao}}</p>
+        <p class="card-text">
+          <small class="text-muted">
+            Alunos: {{#each usuarios}}{{nome}}{{#unless @last}}, {{/unless}}{{/each}}
+          </small>
+        </p>
+        <p class="card-text">
+          <small class="text-muted">
+            Categorias: {{#each categorias}}{{nome}}{{#unless @last}}, {{/unless}}{{/each}}
+          </small>
+        </p>
+        {{#if linkExterno}}
+        <a href="{{linkExterno}}" target="_blank" class="btn btn-sm btn-primary">Ver Receita</a>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+  {{else}}
+  <div class="col">
+    <p>Nenhuma receita encontrada.</p>
+  </div>
+  {{/each}}
+</div>
+
+<div class="mt-3">
+  <a href="/login" class="btn btn-outline-secondary btn-sm">Fazer Login</a>
+  <a href="/relatorio" class="btn btn-outline-info btn-sm">Ver Relatório de Habilidades</a>
+</div>

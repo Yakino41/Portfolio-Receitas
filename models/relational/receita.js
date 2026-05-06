@@ -10,24 +10,16 @@ module.exports = (sequelize, DataTypes) => {
             type: DataTypes.STRING,
             allowNull: false
         },
-        ingredientes: {
+        descricao: {
             type: DataTypes.STRING,
             allowNull: false
         },
-        preparo: {
+        linkExterno: {
             type: DataTypes.STRING,
-            allowNull: false
-        },
-        imagem: {
-            type: DataTypes.STRING,
-            allowNull: false
-        },
-        categoriaid: {
-            type: DataTypes.INTEGER,
-            allowNull: false
+            allowNull: true
         }
     }, {
         tableName: 'receitas',
-        timestamps: false
+        timestamps: true
     });
 };
