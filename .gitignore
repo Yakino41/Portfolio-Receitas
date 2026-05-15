@@ -1,5 +1,4 @@
 node_modules/
+public/imgs/
 .env
 package-lock.json
-package.json
-README.md

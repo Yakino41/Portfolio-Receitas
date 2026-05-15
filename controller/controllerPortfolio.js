@@ -15,18 +15,20 @@ module.exports = {
                     nome: obj.nome,
                     descricao: obj.descricao,
                     linkExterno: obj.linkExterno,
+                    photoUrls: obj.photoUrls || [],
                     categorias: obj.categoria || [],
                     alunos: obj.usuarios || []
                 };
             });
 
+            // Acessível sem login  req. 1.7
             res.render('portfolio/portfolio', {
                 layout: false,
                 receitas: lista,
                 categorias: categorias.map(c => c.toJSON()),
                 logado: !!req.session.login
             });
-        } catch(err) {
+        } catch (err) {
             console.log('ERRO getPortfolio:', err.message);
             res.render('portfolio/portfolio', { layout: false, receitas: [], categorias: [], logado: false });
         }
@@ -34,6 +36,7 @@ module.exports = {
 
     async getPortfolioCategoria(req, res) {
         try {
+            // Busca a categoria selecionada e inclui as receitas associadas, bem como suas categorias e alunos
             const categoria = await db.Categoria.findByPk(req.params.id, {
                 include: [{
                     model: db.Receita,
@@ -42,6 +45,7 @@ module.exports = {
             });
             const categorias = await db.Categoria.findAll();
 
+            // Formatação das receitas para garantir que os campos estejam sempre presentes, mesmo que vazios
             const receitas = categoria ? categoria.receita.map(r => {
                 const obj = r.toJSON();
                 return {
@@ -49,6 +53,7 @@ module.exports = {
                     nome: obj.nome,
                     descricao: obj.descricao,
                     linkExterno: obj.linkExterno,
+                    photoUrls: obj.photoUrls || [],
                     categorias: obj.categoria || [],
                     alunos: obj.usuarios || []
                 };
@@ -61,7 +66,7 @@ module.exports = {
                 categoriaFiltro: categoria ? categoria.nome : '',
                 logado: !!req.session.login
             });
-        } catch(err) {
+        } catch (err) {
             console.log('ERRO getPortfolioCategoria:', err.message);
             res.render('portfolio/portfolio', { layout: false, receitas: [], categorias: [], logado: false });
         }
@@ -70,6 +75,7 @@ module.exports = {
     async getRelatorio(req, res) {
         try {
             const totalAlunos = await db.Usuario.count({ where: { tipo: 1 } });
+            // required: false = LEFT JOIN — mostra habilidades mesmo sem alunos
             const habilidades = await db.Habilidade.findAll({
                 include: [{
                     association: 'alunos',
@@ -78,6 +84,7 @@ module.exports = {
                 }]
             });
 
+            // Proporção de alunos que dominam cada habilidade — req. 1.9
             const dados = habilidades.map(h => {
                 const qtd = h.alunos ? h.alunos.length : 0;
                 const proporcao = totalAlunos > 0
@@ -92,7 +99,7 @@ module.exports = {
                 totalAlunos,
                 logado: !!req.session.login
             });
-        } catch(err) {
+        } catch (err) {
             console.log('ERRO getRelatorio:', err.message);
             res.render('portfolio/relatorio', { layout: false, dados: [], totalAlunos: 0, logado: false });
         }

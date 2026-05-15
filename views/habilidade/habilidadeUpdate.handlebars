@@ -1,10 +1,17 @@
-<h3>Editar Habilidade</h3>
-<form action="/habilidadeUpdate" method="post">
+<h3><i class="bi bi-pencil-square"></i> Editar Habilidade</h3>
+
+<form action="/habilidadeUpdate" method="post" style="max-width:480px">
   <input type="hidden" name="id" value="{{habilidade.id}}">
+  {{#if erro}}
+  <div class="alert alert-danger">{{erro}}</div>
+  {{/if}}
   <div class="form-group">
     <label>Nome</label>
-    <input type="text" class="form-control" name="nome" value="{{habilidade.nome}}" required>
+    <input type="text" class="form-control" name="nome"
+           value="{{#if valores}}{{valores.nome}}{{else}}{{habilidade.nome}}{{/if}}">
   </div>
-  <button type="submit" class="btn btn-primary">Salvar</button>
-  <a href="/habilidadeList" class="btn btn-secondary">Cancelar</a>
+  <div style="display:flex;gap:.5rem;margin-top:1.25rem">
+    <button type="submit" class="btn btn-warning"><i class="bi bi-check-circle"></i> Salvar</button>
+    <a href="/habilidadeList" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Voltar</a>
+  </div>
 </form>

@@ -6,14 +6,16 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "",
+  "author": "Arthur Stellato",
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "cookie-parser": "^1.4.7",
     "express": "^5.2.1",
     "express-handlebars": "^8.0.7",
     "express-session": "^1.19.0",
+    "method-override": "^3.0.0",
     "mongodb": "^7.2.0",
     "mongoose": "^9.5.0",
     "multer": "^2.1.1",

@@ -1,59 +1,78 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" data-theme="light">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Relatório de Habilidades</title>
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/theme.js" defer></script>
 </head>
 <body>
-<div class="container mt-4">
 
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2>Relatório de Habilidades Culinárias</h2>
-    <div>
-      <a href="/portfolio" class="btn btn-outline-primary btn-sm mr-2">Ver Portfólio</a>
+  <nav class="app-navbar">
+    <a href="/relatorio" class="app-brand"><i class="bi bi-book-half"></i> Portfólio de Receitas</a>
+    <div class="nav-sep"></div>
+    <div class="app-nav-right">
+      <a href="/portfolio" class="nav-link-pub"><i class="bi bi-images"></i> Portfólio</a>
       {{#unless logado}}
-      <a href="/login" class="btn btn-outline-secondary btn-sm">Login</a>
+      <a href="/login" class="nav-link-pub"><i class="bi bi-box-arrow-in-right"></i> Login</a>
       {{else}}
-      <a href="/home" class="btn btn-outline-success btn-sm">Voltar ao Sistema</a>
+      <a href="/home" class="nav-link-pub"><i class="bi bi-house"></i> Voltar ao Sistema</a>
       {{/unless}}
+      <button class="btn-theme" onclick="toggleTheme()" title="Alternar tema">
+        <i class="bi bi-moon-fill" id="theme-icon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <div class="app-wrapper">
+    <div class="page-card">
+      <h2><i class="bi bi-bar-chart-fill"></i> Relatório de Habilidades Culinárias</h2>
+      <p class="text-muted" style="margin-top:-.5rem;margin-bottom:1.25rem;">
+        Total de alunos cadastrados: <strong>{{totalAlunos}}</strong>
+      </p>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead>
+            <tr>
+              <th><i class="bi bi-stars"></i> Habilidade</th>
+              <th><i class="bi bi-people"></i> Alunos que dominam</th>
+              <th><i class="bi bi-percent"></i> Proporção</th>
+              <th style="min-width:180px"><i class="bi bi-bar-chart"></i> Barra</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each dados}}
+            <tr>
+              <td><strong>{{this.nome}}</strong></td>
+              <td>{{this.qtd}}</td>
+              <td>{{this.proporcao}}%</td>
+              <td>
+                <div class="progress">
+                  <div class="progress-bar" role="progressbar"
+                       style="width: {{this.proporcao}}%"
+                       aria-valuenow="{{this.proporcao}}" aria-valuemin="0" aria-valuemax="100">
+                    {{this.proporcao}}%
+                  </div>
+                </div>
+              </td>
+            </tr>
+            {{else}}
+            <tr>
+              <td colspan="4" class="text-center text-muted">
+                <i class="bi bi-inbox"></i> Nenhuma habilidade cadastrada.
+              </td>
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 
-  <p>Total de alunos cadastrados: <strong>{{totalAlunos}}</strong></p>
-
-  <table class="table table-bordered">
-    <thead class="thead-light">
-      <tr>
-        <th>Habilidade</th>
-        <th>Alunos que dominam</th>
-        <th>Proporção</th>
-        <th>Barra</th>
-      </tr>
-    </thead>
-    <tbody>
-      {{#each dados}}
-      <tr>
-        <td>{{this.nome}}</td>
-        <td>{{this.qtd}}</td>
-        <td>{{this.proporcao}}%</td>
-        <td>
-          <div class="progress">
-            <div class="progress-bar" role="progressbar" style="width: {{this.proporcao}}%">
-              {{this.proporcao}}%
-            </div>
-          </div>
-        </td>
-      </tr>
-      {{else}}
-      <tr><td colspan="4" class="text-muted">Nenhuma habilidade cadastrada.</td></tr>
-      {{/each}}
-    </tbody>
-  </table>
-
-</div>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

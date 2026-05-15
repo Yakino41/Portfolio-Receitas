@@ -1,20 +1,31 @@
-<h3>Editar Aluno</h3>
-<form action="/usuarioUpdate" method="post">
+<h3><i class="bi bi-pencil-square"></i> Editar Aluno</h3>
+
+<form action="/usuarioUpdate?_method=PATCH" method="post" style="max-width:480px">
   <input type="hidden" name="id" value="{{usuario.id}}">
+  {{#if erro}}
+  <div class="alert alert-danger">{{erro}}</div>
+  {{/if}}
 
   <div class="form-group">
     <label>Nome</label>
-    <input type="text" name="nome" class="form-control" value="{{usuario.nome}}" required>
+    <input type="text" class="form-control" name="nome"
+      value="{{#if valores}}{{valores.nome}}{{else}}{{usuario.nome}}{{/if}}">
   </div>
 
   <div class="form-group">
     <label>Login</label>
-    <input type="text" name="login" class="form-control" value="{{usuario.login}}" required>
+    <input type="text" class="form-control" name="login"
+      value="{{#if valores}}{{valores.login}}{{else}}{{usuario.login}}{{/if}}">
   </div>
 
   <div class="form-group">
-    <label>Senha</label>
-    <input type="password" name="senha" class="form-control" value="{{usuario.senha}}">
+    <label>Nova Senha <small class="text-muted">(deixe em branco para manter)</small></label>
+    <input type="password" class="form-control" name="senha">
+  </div>
+
+  <div class="form-group">
+    <label>Confirmar Nova Senha</label>
+    <input type="password" class="form-control" name="confirmarSenha">
   </div>
 
   <div class="form-group">
@@ -25,6 +36,8 @@
     </select>
   </div>
 
-  <button type="submit" class="btn btn-primary">Salvar</button>
-  <a href="/usuarioList" class="btn btn-secondary">Cancelar</a>
+  <div style="margin-top:1.25rem">
+    <button type="submit" class="btn btn-warning"><i class="bi bi-check-circle"></i> Salvar</button>
+    <a href="/usuarioList" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Voltar</a>
+  </div>
 </form>

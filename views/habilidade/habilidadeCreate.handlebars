@@ -1,9 +1,15 @@
-<h3>Cadastrar Habilidade</h3>
-<form action="/habilidadeCreate" method="post">
+<h3><i class="bi bi-plus-circle"></i> Cadastrar Habilidade</h3>
+
+<form action="/habilidadeCreate" method="post" style="max-width:480px">
+  {{#if erro}}
+  <div class="alert alert-danger">{{erro}}</div>
+  {{/if}}
   <div class="form-group">
     <label>Nome</label>
-    <input type="text" class="form-control" name="nome" required>
+    <input type="text" class="form-control" name="nome">
   </div>
-  <button type="submit" class="btn btn-primary">Cadastrar</button>
-  <a href="/habilidadeList" class="btn btn-secondary">Cancelar</a>
+  <div style="display:flex;gap:.5rem;margin-top:1.25rem">
+    <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle"></i> Cadastrar</button>
+    <a href="/habilidadeList" class="btn btn-secondary"><i class="bi bi-x-circle"></i> Cancelar</a>
+  </div>
 </form>

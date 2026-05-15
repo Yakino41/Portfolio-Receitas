@@ -1,22 +1,59 @@
-<h3>Lista de Alunos</h3>
-<a href="/usuarioCreate" class="btn btn-success mb-3">Novo Aluno</a>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:.75rem">
+  <h3 style="margin:0"><i class="bi bi-people"></i> Lista de Alunos</h3>
+  <a href="/usuarioCreate" class="btn btn-success btn-sm"><i class="bi bi-person-plus"></i> Novo Aluno</a>
+</div>
 
-<table class="table table-bordered">
-  <thead>
-    <tr><th>Nome</th><th>Login</th><th>Tipo</th><th>Ações</th></tr>
-  </thead>
-  <tbody>
-    {{#each usuarios}}
-    <tr>
-      <td>{{nome}}</td>
-      <td>{{login}}</td>
-      <td>{{#if (eq tipo 2)}}Administrador{{else}}Aluno{{/if}}</td>
-      <td>
-        <a href="/usuarioUpdate/{{id}}" class="btn btn-sm btn-warning">Editar</a>
-        <a href="/usuarioDelete/{{id}}" class="btn btn-sm btn-danger"
-           onclick="return confirm('Excluir?')">Excluir</a>
-      </td>
-    </tr>
-    {{/each}}
-  </tbody>
-</table>
+<div class="table-responsive">
+  <table class="table table-hover table-bordered">
+    <thead>
+      <tr>
+        <th><i class="bi bi-person"></i> Nome</th>
+        <th><i class="bi bi-person-badge"></i> Login</th>
+        <th><i class="bi bi-stars"></i> Habilidades</th>
+        <th><i class="bi bi-shield"></i> Tipo</th>
+        <th style="width:160px"><i class="bi bi-gear"></i> Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each usuarios}}
+      <tr>
+        <td><strong>{{nome}}</strong></td>
+        <td class="text-muted">{{login}}</td>
+        <td>
+          {{#each habilidades}}
+          <span class="badge bg-info me-1 mb-1">
+            <strong>{{nome}}</strong> — {{AlunoHabilidade.nivel}}/10
+          </span>
+          {{else}}
+          <span class="text-muted"><i class="bi bi-exclamation-circle"></i> Nenhuma</span>
+          {{/each}}
+        </td>
+        <td>
+          {{#if (eq tipo 2)}}
+          <span class="badge bg-primary"><i class="bi bi-shield-fill"></i> Administrador</span>
+          {{else}}
+          <span class="badge bg-success"><i class="bi bi-person"></i> Aluno</span>
+          {{/if}}
+        </td>
+        <td>
+          <div class="btn-acoes">
+            <a href="/usuarioUpdate/{{id}}" class="btn btn-sm btn-warning">
+              <i class="bi bi-pencil"></i> Editar
+            </a>
+            <a href="/usuarioDelete/{{id}}" class="btn btn-sm btn-danger"
+               onclick="return confirm('Excluir este aluno?')">
+              <i class="bi bi-trash"></i> Excluir
+            </a>
+          </div>
+        </td>
+      </tr>
+      {{else}}
+      <tr>
+        <td colspan="5" class="text-center text-muted">
+          <i class="bi bi-inbox"></i> Nenhum aluno cadastrado.
+        </td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>

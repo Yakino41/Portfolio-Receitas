@@ -1,49 +1,64 @@
-<h3>Cadastrar Receita</h3>
-<form action="/receitaCreate" method="post">
+<h3><i class="bi bi-plus-circle"></i> Cadastrar Receita</h3>
 
-    <div class="form-group">
-        <label>Nome</label>
-        <input type="text" class="form-control" name="nome" required>
+<form action="/receitaCreate" method="post" enctype="multipart/form-data" style="max-width:640px">
+  {{#if erro}}
+  <div class="alert alert-danger">{{erro}}</div>
+  {{/if}}
+
+  <div class="form-group">
+    <label>Nome</label>
+    <input type="text" class="form-control" name="nome" value="{{valores.nome}}">
+  </div>
+
+  <div class="form-group">
+    <label>Descrição</label>
+    <input type="text" class="form-control" name="descricao" value="{{valores.descricao}}">
+  </div>
+
+  <div class="form-group">
+    <label>Fotos da Receita</label>
+    <input type="file" name="fotos" class="form-control" accept="image/*" multiple>
+  </div>
+
+  <div class="form-group">
+    <label>Link Externo</label>
+    <input type="text" class="form-control" name="linkExterno" value="{{valores.linkExterno}}" placeholder="https://...">
+  </div>
+
+  <div class="form-group">
+    <label><strong>Categorias</strong> <small class="text-muted">(pode selecionar mais de uma)</small></label>
+    {{#if categorias.length}}
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem .75rem;margin-top:.3rem">
+      {{#each categorias}}
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" name="categorias" value="{{this.id}}" id="cat-{{this.id}}">
+        <label class="form-check-label" for="cat-{{this.id}}">{{this.nome}}</label>
+      </div>
+      {{/each}}
     </div>
+    {{else}}
+    <p class="text-muted">Nenhuma categoria cadastrada.</p>
+    {{/if}}
+  </div>
 
-    <div class="form-group">
-        <label>Descrição</label>
-        <input type="text" class="form-control" name="descricao" required>
+  <div class="form-group">
+    <label><strong>Alunos Responsáveis</strong></label>
+    {{#if alunos.length}}
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem .75rem;margin-top:.3rem">
+      {{#each alunos}}
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" name="alunos" value="{{this.id}}" id="al-{{this.id}}">
+        <label class="form-check-label" for="al-{{this.id}}">{{this.nome}} <small class="text-muted">({{this.login}})</small></label>
+      </div>
+      {{/each}}
     </div>
+    {{else}}
+    <p class="text-muted">Nenhum aluno cadastrado.</p>
+    {{/if}}
+  </div>
 
-    <div class="form-group">
-        <label>Link Externo</label>
-        <input type="text" class="form-control" name="linkExterno" placeholder="https://...">
-    </div>
-
-    <div class="form-group">
-        <label><b>Categorias</b> (pode selecionar mais de uma)</label><br>
-        {{#if categorias.length}}
-            {{#each categorias}}
-            <div class="form-check">
-                <input class="form-check-input" type="checkbox" name="categorias" value="{{this.id}}">
-                <label class="form-check-label">{{this.nome}}</label>
-            </div>
-            {{/each}}
-        {{else}}
-            <p class="text-muted">Nenhuma categoria cadastrada.</p>
-        {{/if}}
-    </div>
-
-    <div class="form-group">
-        <label><b>Alunos Responsáveis</b></label><br>
-        {{#if alunos.length}}
-            {{#each alunos}}
-            <div class="form-check">
-                <input class="form-check-input" type="checkbox" name="alunos" value="{{this.id}}">
-                <label class="form-check-label">{{this.nome}} ({{this.login}})</label>
-            </div>
-            {{/each}}
-        {{else}}
-            <p class="text-muted">Nenhum aluno cadastrado.</p>
-        {{/if}}
-    </div>
-
-    <button type="submit" class="btn btn-primary">Cadastrar</button>
-    <a href="/receitaList" class="btn btn-secondary">Cancelar</a>
+  <div style="display:flex;gap:.5rem;margin-top:1.25rem">
+    <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle"></i> Cadastrar</button>
+    <a href="/receitaList" class="btn btn-secondary"><i class="bi bi-x-circle"></i> Cancelar</a>
+  </div>
 </form>

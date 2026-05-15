@@ -1,25 +1,17 @@
-<div class="container mt-4" style="max-width: 500px;">
-  <h3>Editar Categoria</h3>
+<h3><i class="bi bi-pencil-square"></i> Editar Categoria</h3>
 
-  <form action="/categoriaUpdate" method="post">
-    
-    <input type="hidden" name="id" value="{{categoria.id}}">
-
-    <div class="form-group">
-      <label>Nome</label>
-      <input 
-        type="text" 
-        name="nome" 
-        class="form-control" 
-        value="{{categoria.nome}}" 
-        placeholder="Digite o nome da categoria"
-        required
-      >
-    </div>
-
-    <button type="submit" class="btn btn-warning btn-block">
-      Atualizar
-    </button>
-
-  </form>
-</div>
+<form action="/categoriaUpdate" method="post" style="max-width:480px">
+  <input type="hidden" name="id" value="{{categoria.id}}">
+  {{#if erro}}
+  <div class="alert alert-danger"><i class="bi bi-exclamation-triangle"></i> {{erro}}</div>
+  {{/if}}
+  <div class="form-group">
+    <label>Nome</label>
+    <input type="text" name="nome" class="form-control"
+      value="{{#if valores}}{{valores.nome}}{{else}}{{categoria.nome}}{{/if}}">
+  </div>
+  <div style="display:flex;gap:.5rem;margin-top:1.25rem">
+    <button type="submit" class="btn btn-warning"><i class="bi bi-check-circle"></i> Atualizar</button>
+    <a href="/categoriaList" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Voltar</a>
+  </div>
+</form>

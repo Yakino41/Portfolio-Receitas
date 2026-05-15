@@ -1,23 +1,32 @@
-<div class="container mt-5" style="max-width: 400px;">
-    <h3 class="text-center mb-4">Portfólio de Receitas</h3>
-
-    <form method="POST" action="/login">
-        <div class="form-group">
-            <label>Login</label>
-            <input type="text" name="login" class="form-control" placeholder="Digite seu login" required>
-        </div>
-        <div class="form-group">
-            <label>Senha</label>
-            <input type="password" name="senha" class="form-control" placeholder="Digite sua senha" required>
-        </div>
-        <button type="submit" class="btn btn-primary btn-block">Entrar</button>
-    </form>
-
-    <hr>
-
-    <p class="text-center text-muted mb-2">Acesso público — sem login necessário</p>
-    <div class="d-flex justify-content-center">
-        <a href="/portfolio" class="btn btn-outline-primary mr-2">Ver Portfólio de Receitas</a>
-        <a href="/relatorio" class="btn btn-outline-info">Ver Relatório de Habilidades</a>
+<form action="/login" method="post">
+    {{#if erro}}
+    <div class="alert alert-danger"><i class="bi bi-exclamation-triangle"></i> {{erro}}</div>
+    {{/if}}
+    <div class="form-group">
+        <label>Login</label>
+        <input type="text" class="form-control" name="login" placeholder="Digite seu login" autocomplete="username"
+            autofocus>
     </div>
+    <div class="form-group">
+        <label>Senha</label>
+        <input type="password" class="form-control" name="senha" placeholder="Digite sua senha"
+            autocomplete="current-password">
+    </div>
+    <button type="submit" class="btn btn-primary" style="width:100%;margin-top:.25rem">
+        <i class="bi bi-box-arrow-in-right"></i> Entrar
+    </button>
+</form>
+
+<hr style="margin:1.25rem 0 1rem">
+
+<div style="display:flex;gap:.5rem">
+    <a href="/portfolio" class="btn btn-outline-secondary" style="flex:1;justify-content:center">
+        <i class="bi bi-images"></i> Portfólio
+    </a>
+    <a href="/relatorio" class="btn btn-outline-secondary" style="flex:1;justify-content:center">
+        <i class="bi bi-bar-chart"></i> Relatório
+    </a>
 </div>
+<p class="text-muted" style="text-align:center;font-size:.78rem;margin-top:.65rem;margin-bottom:0">
+    Acesso público — sem login necessário
+</p>

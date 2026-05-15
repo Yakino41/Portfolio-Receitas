@@ -1,47 +1,56 @@
-<h3>Minhas Habilidades Culinárias</h3>
+<h3><i class="bi bi-stars"></i> Minhas Habilidades Culinárias</h3>
 
-<h5>Habilidades Atuais</h5>
 {{#if habilidades.length}}
-<table class="table table-bordered">
-  <thead><tr><th>Habilidade</th><th>Nível (0-10)</th><th>Ações</th></tr></thead>
-  <tbody>
-    {{#each habilidades}}
-    <tr>
-      <td>{{nome}}</td>
-      <td>
-        <form action="/atualizarNivel" method="post" class="form-inline">
-          <input type="hidden" name="habilidadeId" value="{{id}}">
-          <input type="number" name="nivel" class="form-control form-control-sm mr-2"
-                 min="0" max="10" value="{{nivel}}" style="width:70px">
-          <button type="submit" class="btn btn-sm btn-primary">Atualizar</button>
-        </form>
-      </td>
-      <td>
-        <a href="/removerHabilidade/{{id}}" class="btn btn-sm btn-danger"
-           onclick="return confirm('Remover?')">Remover</a>
-      </td>
-    </tr>
-    {{/each}}
-  </tbody>
-</table>
+<div class="table-responsive" style="margin-bottom:1.5rem">
+  <table class="table table-bordered table-hover">
+    <thead>
+      <tr>
+        <th><i class="bi bi-tag"></i> Habilidade</th>
+        <th style="width:220px"><i class="bi bi-bar-chart"></i> Nível (0–10)</th>
+        <th style="width:110px"></th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each habilidades}}
+      <tr>
+        <td><strong>{{nome}}</strong></td>
+        <td>
+          <form action="/atualizarNivel" method="post" style="display:flex;align-items:center;gap:.5rem">
+            <input type="hidden" name="habilidadeId" value="{{id}}">
+            <input type="number" name="nivel" class="form-control form-control-sm"
+                   min="0" max="10" value="{{nivel}}" style="width:70px">
+            <button type="submit" class="btn btn-sm btn-primary">Salvar</button>
+          </form>
+        </td>
+        <td>
+          <a href="/removerHabilidade/{{id}}" class="btn btn-sm btn-danger"
+             onclick="return confirm('Remover habilidade?')"><i class="bi bi-trash"></i> Remover</a>
+        </td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>
 {{else}}
-<p>Nenhuma habilidade cadastrada ainda.</p>
+<p class="text-muted"><i class="bi bi-inbox"></i> Nenhuma habilidade adicionada ainda.</p>
 {{/if}}
 
 <hr>
-<h5>Adicionar Habilidade</h5>
+
 {{#if disponiveis.length}}
-<form action="/adicionarHabilidade" method="post" class="form-inline">
-  <select name="habilidadeId" class="form-control mr-2">
+<h5><i class="bi bi-plus-circle"></i> Adicionar Habilidade</h5>
+<form action="/adicionarHabilidade" method="post" style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;max-width:520px">
+  <select name="habilidadeId" class="form-control" style="flex:1;min-width:180px">
     {{#each disponiveis}}
     <option value="{{id}}">{{nome}}</option>
     {{/each}}
   </select>
-  <label class="mr-2">Nível:</label>
-  <input type="number" name="nivel" class="form-control mr-2"
-         min="0" max="10" value="5" style="width:70px">
-  <button type="submit" class="btn btn-success">Adicionar</button>
+  <div style="display:flex;align-items:center;gap:.4rem">
+    <label style="margin:0;white-space:nowrap">Nível:</label>
+    <input type="number" name="nivel" class="form-control" min="0" max="10" value="5" style="width:70px">
+  </div>
+  <button type="submit" class="btn btn-success"><i class="bi bi-plus-circle"></i> Adicionar</button>
 </form>
 {{else}}
-<p>Você já possui todas as habilidades disponíveis.</p>
+<p class="text-muted"><i class="bi bi-check-circle"></i> Você já possui todas as habilidades disponíveis.</p>
 {{/if}}

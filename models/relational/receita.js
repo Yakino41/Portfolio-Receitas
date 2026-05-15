@@ -16,7 +16,12 @@ module.exports = (sequelize, DataTypes) => {
         },
         linkExterno: {
             type: DataTypes.STRING,
-            allowNull: true
+            allowNull: false
+        },
+        photoUrls: {
+            type: DataTypes.JSON,
+            allowNull: true,
+            defaultValue: []
         }
     }, {
         tableName: 'receitas',

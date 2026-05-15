@@ -1,49 +1,70 @@
-<h3>Editar Receita</h3>
+<h3><i class="bi bi-pencil-square"></i> Editar Receita</h3>
 
-{{#if erro}}
-<div class="alert alert-danger">{{erro}}</div>
-{{/if}}
+<form action="/receitaUpdate" method="post" enctype="multipart/form-data" style="max-width:640px">
+  <input type="hidden" name="id" value="{{receita.id}}">
+  {{#if erro}}
+  <div class="alert alert-danger">{{erro}}</div>
+  {{/if}}
 
-<form action="/receitaUpdate" method="post">
-    <input type="hidden" name="id" value="{{receita.id}}">
+  <div class="form-group">
+    <label>Nome</label>
+    <input type="text" class="form-control" name="nome"
+      value="{{#if valores}}{{valores.nome}}{{else}}{{receita.nome}}{{/if}}">
+  </div>
 
-    <div class="form-group">
-        <label>Nome</label>
-        <input type="text" class="form-control" name="nome" value="{{receita.nome}}" required>
+  <div class="form-group">
+    <label>Descrição</label>
+    <input type="text" class="form-control" name="descricao"
+      value="{{#if valores}}{{valores.descricao}}{{else}}{{receita.descricao}}{{/if}}">
+  </div>
+
+  <div class="form-group">
+    <label>Link Externo</label>
+    <input type="text" class="form-control" name="linkExterno"
+      value="{{#if valores}}{{valores.linkExterno}}{{else}}{{receita.linkExterno}}{{/if}}">
+  </div>
+
+  <div class="form-group">
+    <label>Foto da Receita</label>
+    {{#if receita.photoUrl}}
+    <div style="margin-bottom:.5rem">
+      <img src="{{receita.photoUrl}}" alt="Foto atual" style="max-height:140px;border-radius:6px;object-fit:cover;display:block;">
+      <small class="text-muted">Selecione uma nova foto para substituir</small>
     </div>
+    {{else}}
+    <small class="text-muted d-block mb-1">Nenhuma foto cadastrada</small>
+    {{/if}}
+    <input type="file" name="fotos" class="form-control" accept="image/*" multiple>
+  </div>
 
-    <div class="form-group">
-        <label>Descrição</label>
-        <input type="text" class="form-control" name="descricao" value="{{receita.descricao}}" required>
+  <div class="form-group">
+    <label><strong>Categorias</strong></label>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem .75rem;margin-top:.3rem">
+      {{#each categorias}}
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" name="categorias" value="{{this.id}}"
+               id="cat-{{this.id}}" {{#if this.selecionada}}checked{{/if}}>
+        <label class="form-check-label" for="cat-{{this.id}}">{{this.nome}}</label>
+      </div>
+      {{/each}}
     </div>
+  </div>
 
-    <div class="form-group">
-        <label>Link Externo</label>
-        <input type="text" class="form-control" name="linkExterno" value="{{receita.linkExterno}}">
+  <div class="form-group">
+    <label><strong>Alunos Responsáveis</strong> <small class="text-muted">(mínimo 1)</small></label>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem .75rem;margin-top:.3rem">
+      {{#each alunos}}
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" name="alunos" value="{{this.id}}"
+               id="al-{{this.id}}" {{#if this.selecionado}}checked{{/if}}>
+        <label class="form-check-label" for="al-{{this.id}}">{{this.nome}} <small class="text-muted">({{this.login}})</small></label>
+      </div>
+      {{/each}}
     </div>
+  </div>
 
-    <div class="form-group">
-        <label><b>Categorias</b></label><br>
-        {{#each categorias}}
-        <div class="form-check">
-            <input class="form-check-input" type="checkbox" name="categorias"
-                   value="{{this.id}}" {{#if this.selecionada}}checked{{/if}}>
-            <label class="form-check-label">{{this.nome}}</label>
-        </div>
-        {{/each}}
-    </div>
-
-    <div class="form-group">
-        <label><b>Alunos Responsáveis</b> <small class="text-muted">(mínimo 1)</small></label><br>
-        {{#each alunos}}
-        <div class="form-check">
-            <input class="form-check-input" type="checkbox" name="alunos"
-                   value="{{this.id}}" {{#if this.selecionado}}checked{{/if}}>
-            <label class="form-check-label">{{this.nome}} ({{this.login}})</label>
-        </div>
-        {{/each}}
-    </div>
-
-    <button type="submit" class="btn btn-primary">Salvar</button>
-    <a href="/receitaList" class="btn btn-secondary">Cancelar</a>
+  <div style="display:flex;gap:.5rem;margin-top:1.25rem">
+    <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle"></i> Salvar</button>
+    <a href="/receitaList" class="btn btn-secondary"><i class="bi bi-x-circle"></i> Cancelar</a>
+  </div>
 </form>

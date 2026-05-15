@@ -1,8 +1,26 @@
-{{#each comentarios }}
-<div>
-    <h1> {{ titulo }} </h1>
-    <p> {{ texto }} </p>
-    <p> <b> Autor: </b> {{ autor }} </p>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:.75rem">
+  <h3 style="margin:0"><i class="bi bi-chat-dots"></i> Comentários</h3>
+  <a href="/comentarioCreate?receitaId={{receitaId}}" class="btn btn-primary btn-sm">
+    <i class="bi bi-plus-circle"></i> Adicionar Comentário
+  </a>
 </div>
-<hr>
-{{/each}}
+
+{{#if comentarios.length}}
+<div style="display:flex;flex-direction:column;gap:.75rem;max-width:680px">
+  {{#each comentarios}}
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title">{{titulo}}</h5>
+      <p class="card-text">{{texto}}</p>
+      <small class="text-muted"><i class="bi bi-person"></i> {{autor}}</small>
+    </div>
+  </div>
+  {{/each}}
+</div>
+{{else}}
+<p class="text-muted"><i class="bi bi-chat-square"></i> Nenhum comentário ainda. Seja o primeiro!</p>
+{{/if}}
+
+<div style="margin-top:1.5rem">
+  <a href="/portfolio" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Voltar ao Portfólio</a>
+</div>

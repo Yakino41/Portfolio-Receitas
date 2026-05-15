@@ -1,47 +1,79 @@
-<h3>Portfólio de Receitas</h3>
+<h2><i class="bi bi-house"></i> Bem-vindo, {{usuarioNome}}!</h2>
 
-<div class="mb-3">
-  <a href="/portfolio" class="btn btn-outline-secondary btn-sm">Todas</a>
-  {{#each categorias}}
-  <a href="/portfolio/categoria/{{id}}" class="btn btn-outline-primary btn-sm">{{nome}}</a>
-  {{/each}}
-</div>
-
-{{#if categoriaFiltro}}
-<p>Filtrando por: <strong>{{categoriaFiltro}}</strong></p>
-{{/if}}
-
-<div class="row">
-  {{#each receitas}}
-  <div class="col-md-4 mb-3">
-    <div class="card h-100">
+<div class="row g-3 mt-1">
+  {{#if admin}}
+  <div class="col-sm-6 col-md-4">
+    <div class="card">
       <div class="card-body">
-        <h5 class="card-title">{{nome}}</h5>
-        <p class="card-text">{{descricao}}</p>
-        <p class="card-text">
-          <small class="text-muted">
-            Alunos: {{#each usuarios}}{{nome}}{{#unless @last}}, {{/unless}}{{/each}}
-          </small>
-        </p>
-        <p class="card-text">
-          <small class="text-muted">
-            Categorias: {{#each categorias}}{{nome}}{{#unless @last}}, {{/unless}}{{/each}}
-          </small>
-        </p>
-        {{#if linkExterno}}
-        <a href="{{linkExterno}}" target="_blank" class="btn btn-sm btn-primary">Ver Receita</a>
-        {{/if}}
+        <h5 class="card-title"><i class="bi bi-people"></i> Alunos</h5>
+        <p class="card-text">Gerencie os alunos cadastrados no sistema.</p>
+        <a href="/usuarioList" class="btn btn-sm btn-outline-primary">Acessar</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-tags"></i> Categorias</h5>
+        <p class="card-text">Organize as categorias das receitas.</p>
+        <a href="/categoriaList" class="btn btn-sm btn-outline-primary">Acessar</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-stars"></i> Habilidades</h5>
+        <p class="card-text">Gerencie as habilidades culinárias disponíveis.</p>
+        <a href="/habilidadeList" class="btn btn-sm btn-outline-primary">Acessar</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-journal-text"></i> Receitas</h5>
+        <p class="card-text">Veja e gerencie todas as receitas cadastradas.</p>
+        <a href="/receitaList" class="btn btn-sm btn-outline-primary">Acessar</a>
       </div>
     </div>
   </div>
   {{else}}
-  <div class="col">
-    <p>Nenhuma receita encontrada.</p>
+  <div class="col-sm-6 col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-journal-text"></i> Minhas Receitas</h5>
+        <p class="card-text">Cadastre e edite suas receitas culinárias.</p>
+        <a href="/receitaList" class="btn btn-sm btn-outline-primary">Acessar</a>
+      </div>
+    </div>
   </div>
-  {{/each}}
-</div>
-
-<div class="mt-3">
-  <a href="/login" class="btn btn-outline-secondary btn-sm">Fazer Login</a>
-  <a href="/relatorio" class="btn btn-outline-info btn-sm">Ver Relatório de Habilidades</a>
+  <div class="col-sm-6 col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-stars"></i> Minhas Habilidades</h5>
+        <p class="card-text">Informe e atualize suas habilidades culinárias.</p>
+        <a href="/minhasHabilidades" class="btn btn-sm btn-outline-primary">Acessar</a>
+      </div>
+    </div>
+  </div>
+  {{/if}}
+  <div class="col-sm-6 col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-images"></i> Portfólio</h5>
+        <p class="card-text">Veja o portfólio público com todas as receitas.</p>
+        <a href="/portfolio" class="btn btn-sm btn-outline-info">Ver Portfólio</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-bar-chart"></i> Relatório</h5>
+        <p class="card-text">Relatório de habilidades culinárias dos alunos.</p>
+        <a href="/relatorio" class="btn btn-sm btn-outline-info">Ver Relatório</a>
+      </div>
+    </div>
+  </div>
 </div>
